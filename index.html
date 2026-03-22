@@ -2,365 +2,301 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Telefonarnet · Fibra Óptica</title>
-    <!-- Bootstrap 5 + ícones + CSS inovador -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Font Awesome 6 (ícones) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <!-- Google Fonts (toque moderno) -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Agência Virtual - Elektro</title>
     <style>
-        * { font-family: 'Inter', sans-serif; }
-        body { background-color: #f8fafc; }
-        .navbar-brand { font-weight: 700; letter-spacing: -0.5px; }
-        .bg-gradient-tele {
-            background: linear-gradient(145deg, #0b1e33 0%, #1b3b5c 100%);
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
         }
-        .hero-title {
-            font-size: 3rem;
-            font-weight: 700;
-            line-height: 1.2;
+
+        body {
+            background-color: #f0f4f8;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
         }
-        .hero-highlight {
-            color: #f5b342;
-            text-shadow: 0 2px 10px rgba(245,180,66,0.3);
-        }
-        .icon-round {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 70px;
-            height: 70px;
-            background: rgba(255,255,255,0.05);
-            backdrop-filter: blur(4px);
-            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; /* forma orgânica */
-            font-size: 2rem;
-            color: #f5b342;
-            border: 1px solid rgba(255,255,255,0.15);
-            transition: all 0.2s;
-        }
-        .icon-round:hover {
-            background: #f5b342;
-            color: #0b1e33;
-            transform: scale(1.05);
-            border-color: transparent;
-        }
-        .card-info {
-            background: white;
-            border: none;
-            border-radius: 28px;
-            box-shadow: 0 20px 35px -8px rgba(0,32,64,0.12);
-            transition: 0.15s;
-            height: 100%;
-        }
-        .card-info:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 30px 45px -12px rgba(0,79,145,0.2);
-        }
-        .btn-cta {
-            background: #f5b342;
-            border: none;
-            color: #0b1e33;
-            font-weight: 600;
-            padding: 12px 32px;
-            border-radius: 50px;
-            box-shadow: 0 12px 20px -12px #f5b342;
-            transition: all 0.2s;
-        }
-        .btn-cta:hover {
-            background: #ffc55a;
-            color: #0b1e33;
-            transform: scale(1.02);
-            box-shadow: 0 18px 25px -10px #e5a130;
-        }
-        .border-glow {
-            border-left: 4px solid #f5b342;
-            background: rgba(245,180,66,0.02);
-            border-radius: 0 20px 20px 0;
-        }
-        .footer-bg {
-            background: #0b1a26;
-            color: #b0c7db;
-        }
-        .footer a {
-            color: #d4e2f0;
-            text-decoration: none;
-            border-bottom: 1px dotted transparent;
-        }
-        .footer a:hover {
-            color: #f5b342;
-            border-bottom-color: #f5b342;
-        }
-        .copy-icon {
-            font-size: 0.9rem;
-            color: #f5b342;
-            margin-right: 4px;
-        }
-        .badge-tele {
-            background: #133045;
-            color: #cbdbe9;
-            font-weight: 500;
-            padding: 8px 16px;
-            border-radius: 100px;
-            font-size: 0.9rem;
-        }
-        .img-inovadora {
-            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%231b3b5c"/><stop offset="100%" stop-color="%230b1e33"/></linearGradient></defs><rect width="800" height="600" fill="url(%23g)"/><circle cx="650" cy="150" r="80" fill="%23f5b342" opacity="0.2"/><circle cx="200" cy="400" r="130" fill="%23f5b342" opacity="0.1"/><path d="M120 220 L300 150 L450 280 L320 400 L150 350 Z" fill="%23ffffff" opacity="0.05"/><text x="240" y="340" font-family="Arial" font-size="48" fill="%23ffffff" opacity="0.1" font-weight="bold">5G</text><text x="520" y="230" font-family="Arial" font-size="56" fill="%23f5b342" opacity="0.2" font-weight="bold">FIBRA</text></svg>');
-            background-size: cover;
-            background-position: center;
-            min-height: 300px;
-            border-radius: 40px 40px 40px 120px;
-            box-shadow: 0 25px 40px -15px #00000050;
-        }
-        .img-destaque {
-            background: linear-gradient(130deg, #0a2538, #113750);
-            padding: 3rem;
-            border-radius: 50px 20px 50px 20px;
+
+        /* Cabeçalho azul */
+        .header {
+            background-color: #0054a6;
             color: white;
-            position: relative;
-            overflow: hidden;
+            padding: 1.5rem 1.5rem 2rem 1.5rem;
         }
-        .img-destaque i {
-            font-size: 7rem;
-            color: #f5b34230;
-            position: absolute;
-            right: 10px;
-            bottom: -10px;
-            transform: rotate(15deg);
+
+        .logo-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .login-btn {
+            background-color: transparent;
+            border: 1px solid white;
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .login-btn:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            margin-top: 1rem;
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Container principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            flex: 1;
+        }
+
+        /* Destaque PIX (mais acessado) */
+        .pix-highlight {
+            background: linear-gradient(135deg, #fff 0%, #fef7e0 100%);
+            border-radius: 24px;
+            padding: 1.5rem;
+            margin-bottom: 2.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            border: 1px solid #ffe0a3;
+        }
+
+        .pix-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .badge-mais {
+            background-color: #ff8c00;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 0.25rem 0.8rem;
+            border-radius: 30px;
+            text-transform: uppercase;
+        }
+
+        .pix-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #1a2c3e;
+        }
+
+        .pix-desc {
+            color: #4a5b6e;
+            margin-top: 0.2rem;
+        }
+
+        .btn-pix {
+            background-color: #32bcad;
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .btn-pix:hover {
+            background-color: #28a598;
+            transform: scale(1.02);
+        }
+
+        /* Grid de serviços */
+        .servicos-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: #1e2f3e;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            transition: 0.2s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid #e9edf2;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 28px rgba(0,0,0,0.08);
+            border-color: #cddae9;
+        }
+
+        .card-icon {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #0054a6;
+        }
+
+        .card p {
+            color: #5c6f87;
+            line-height: 1.4;
+        }
+
+        /* Rodapé simples */
+        .footer {
+            background-color: #e2e8f0;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            color: #2c3e50;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 680px) {
+            .header {
+                padding: 1rem 1rem 1.5rem;
+            }
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+            .pix-highlight {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            .btn-pix {
+                align-self: stretch;
+                text-align: center;
+            }
         }
     </style>
 </head>
 <body>
+    <div class="header">
+        <div class="logo-area">
+            <div class="logo">ELEKTRO</div>
+            <button class="login-btn" id="loginBtn">Login →</button>
+        </div>
+        <div class="hero">
+            <h1>Agência Virtual</h1>
+            <p>Resolva tudo online</p>
+        </div>
+    </div>
 
-<!-- NAVBAR -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-gradient-tele py-3 sticky-top">
     <div class="container">
-        <a class="navbar-brand" href="#">
-            <i class="fas fa-satellite-dish me-2" style="color: #f5b342;"></i> Telefonarnet
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto align-items-center">
-                <li class="nav-item"><a class="nav-link" href="#sobre"><i class="far fa-building me-1"></i> Sobre</a></li>
-                <li class="nav-item"><a class="nav-link" href="#contato"><i class="far fa-address-card me-1"></i> Contato</a></li>
-                <li class="nav-item"><a class="nav-link" href="#dados"><i class="fa-regular fa-file-lines me-1"></i> Dados</a></li>
-                <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
-                    <span class="badge-tele"><i class="fas fa-check-circle me-1" style="color: #27d96e;"></i> Ativa · SCM</span>
-                </li>
-            </ul>
-        </div>
-    </div>
-</nav>
-
-<!-- HERO com frase inovadora -->
-<section class="bg-gradient-tele text-white pt-5 pb-5">
-    <div class="container pt-4 pb-4">
-        <div class="row align-items-center g-5">
-            <div class="col-lg-7">
-                <span class="badge bg-warning bg-opacity-25 text-warning px-3 py-2 rounded-pill mb-3">
-                    <i class="fas fa-bolt me-1"></i> Conectividade de verdade
-                </span>
-                <h1 class="hero-title mb-4">
-                    Navegue sem limites com a <span class="hero-highlight">fibra que entende você</span>
-                </h1>
-                <p class="lead mb-4" style="color: #c9ddec;">Internet multimídia de alta performance para Londrina e região. 8 anos de estrada e uma rede construída pra quem não aceita menos que estabilidade.</p>
-                <div class="d-flex flex-wrap gap-3">
-                    <a href="#planos" class="btn btn-cta"><i class="fas fa-rocket me-2"></i>Ver planos</a>
-                    <a href="#contato" class="btn btn-outline-light rounded-pill px-4 py-2"><i class="fas fa-headset me-2"></i>Falar com equipe</a>
-                </div>
-                <!-- ícones rápidos -->
-                <div class="mt-5 d-flex gap-4">
-                    <div><i class="fas fa-shield-alt fs-2 me-2" style="color: #f5b342;"></i> <span class="fw-semibold">+2.500</span> clientes</div>
-                    <div><i class="fas fa-tachometer-alt fs-2 me-2" style="color: #f5b342;"></i> <span class="fw-semibold">1 Gbps</span> real</div>
-                    <div><i class="fas fa-clock fs-2 me-2" style="color: #f5b342;"></i> <span class="fw-semibold">99.9%</span> uptime</div>
+        <!-- Destaque PIX / Mais acessado -->
+        <div class="pix-highlight">
+            <div class="pix-info">
+                <div>
+                    <span class="badge-mais">Mais acessado</span>
+                    <div class="pix-title">Pagar com PIX</div>
+                    <div class="pix-desc">Pagamento rápido e seguro</div>
                 </div>
             </div>
-            <div class="col-lg-5">
-                <div class="img-inovadora"></div>
+            <button class="btn-pix" id="pixBtn">Pagar agora →</button>
+        </div>
+
+        <div class="servicos-title">Serviços online</div>
+        <div class="cards-grid">
+            <div class="card" id="cardSegundaVia">
+                <div class="card-icon">📄</div>
+                <h3>2ª Via de Pagamento</h3>
+                <p>Solicite sua fatura novamente e tenha acesso rápido.</p>
+            </div>
+            <div class="card" id="cardTrocaTitular">
+                <div class="card-icon">🔄</div>
+                <h3>Troca de Titularidade</h3>
+                <p>Altere o titular da conta de forma simples e digital.</p>
+            </div>
+            <div class="card" id="cardConsumo">
+                <div class="card-icon">⚡</div>
+                <h3>Histórico de Consumo</h3>
+                <p>Acompanhe seu gasto de energia mês a mês.</p>
+            </div>
+            <div class="card" id="cardDebitoAuto">
+                <div class="card-icon">💳</div>
+                <h3>Débito Automático</h3>
+                <p>Adesão fácil, sem preocupação com vencimento.</p>
             </div>
         </div>
     </div>
-</section>
 
-<!-- Cards de apresentação / ícones + frases -->
-<section class="py-5" id="sobre">
-    <div class="container">
-        <div class="text-center mb-5">
-            <span class="badge-tele"><i class="fa-regular fa-star"></i> inovação e proximidade</span>
-            <h2 class="display-5 fw-bold mt-3">Mais que provedor, <span style="color: #1b3b5c;">parceiro digital</span></h2>
-            <p class="text-secondary">Estrutura completa para sua casa ou empresa com o toque humano da Telefonarnet.</p>
-        </div>
-        <div class="row g-4">
-            <div class="col-md-6 col-lg-3">
-                <div class="card-info p-4">
-                    <div class="icon-round mb-3"><i class="fas fa-tachometer-alt"></i></div>
-                    <h5 class="fw-bold">Velocidade simétrica</h5>
-                    <p class="text-secondary">Upload e download reais, sem travamentos. Perfeito para streaming, jogos e home office.</p>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-3">
-                <div class="card-info p-4">
-                    <div class="icon-round mb-3"><i class="fas fa-wifi"></i></div>
-                    <h5 class="fw-bold">Wi-Fi 6 Mesh</h5>
-                    <p class="text-secondary">Cobertura total da sua casa ou escritório, com roteadores de última geração.</p>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-3">
-                <div class="card-info p-4">
-                    <div class="icon-round mb-3"><i class="fas fa-headset"></i></div>
-                    <h5 class="fw-bold">Suporte humano</h5>
-                    <p class="text-secondary">Atendimento rápido via WhatsApp, telefone ou e-mail. Sua conexão não pode esperar.</p>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-3">
-                <div class="card-info p-4">
-                    <div class="icon-round mb-3"><i class="fas fa-shield-alt"></i></div>
-                    <h5 class="fw-bold">Segurança inclusa</h5>
-                    <p class="text-secondary">Proteção contra ameaças e controle parental direto no roteador, sem custo extra.</p>
-                </div>
-            </div>
-        </div>
+    <div class="footer">
+        <p>Elektro – Agência Virtual • Atendimento 24h</p>
     </div>
-</section>
 
-<!-- Seção "dados da empresa" com visual diferenciado (informações de registro) -->
-<section class="py-5 bg-light" id="dados">
-    <div class="container">
-        <div class="row align-items-stretch g-5">
-            <div class="col-lg-6">
-                <div class="img-destaque h-100 d-flex flex-column justify-content-center">
-                    <i class="fas fa-globe"></i>
-                    <h3 class="fw-bold mb-3"><i class="fas fa-bezier-curve me-2" style="color: #f5b342;"></i>Conectamos Londrina desde 2017</h3>
-                    <p class="mb-4">Telefonarnet Telecomunicações é uma empresa registrada na ANATEL, especializada em SCM (Serviço de Comunicação Multimídia). Nossa estrutura é pensada para levar internet de alta capacidade com carinho de provedor regional.</p>
-                    <div class="row text-white">
-                        <div class="col-6"><i class="fas fa-check-circle copy-icon"></i> +2.500 clientes</div>
-                        <div class="col-6"><i class="fas fa-check-circle copy-icon"></i> Fibra óptica FTTH</div>
-                        <div class="col-6 mt-2"><i class="fas fa-check-circle copy-icon"></i> Atendimento local</div>
-                        <div class="col-6 mt-2"><i class="fas fa-check-circle copy-icon"></i> Suporte 24h</div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-6">
-                <div class="card-info p-5">
-                    <h4 class="fw-bold mb-4"><i class="fas fa-file-invoice me-2" style="color: #f5b342;"></i>Informações de Registro</h4>
-                    <ul class="list-unstyled">
-                        <li class="mb-3"><span class="fw-semibold">CNPJ:</span> 27.924.375/0001-02</li>
-                        <li class="mb-3"><span class="fw-semibold">Inscrição Estadual PR:</span> 90755699-95</li>
-                        <li class="mb-3"><span class="fw-semibold">Razão Social:</span> Telefonarnet Telecomunicacoes LTDA</li>
-                        <li class="mb-3"><span class="fw-semibold">Nome Fantasia:</span> Telefonarnet Telecomunicacoes</li>
-                        <li class="mb-3"><span class="fw-semibold">Data de Abertura:</span> 08/06/2017 · 8 anos, 8 meses e 26 dias</li>
-                        <li class="mb-3"><span class="fw-semibold">Atividade:</span> 61.10-8-03 - Serviços de comunicação multimídia (SCM)</li>
-                        <li class="mb-3"><span class="fw-semibold">Situação:</span> <span class="badge bg-success bg-opacity-75 px-3 py-2">ATIVA</span></li>
-                    </ul>
-                    <div class="border-glow p-3 mt-3">
-                        <i class="fas fa-map-pin me-2" style="color: #f5b342;"></i> <strong>Sede:</strong> Rua Figueira, 1327 - Sala 10, Santa Rita 1, Londrina/PR · CEP 86072-160
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Contatos + localização completa -->
-<section class="py-5" id="contato">
-    <div class="container">
-        <div class="row g-4">
-            <div class="col-md-6">
-                <div class="card-info p-5 h-100">
-                    <h4 class="fw-bold mb-4"><i class="fas fa-address-card me-2" style="color: #f5b342;"></i> Contatos e canais</h4>
-                    <p><i class="fas fa-envelope me-2 copy-icon"></i> <strong>E-mail:</strong> <a href="mailto:contato@telefonarnet.com.br" class="text-decoration-none">contato@telefonarnet.com.br</a> <i class="fa-regular fa-paper-plane ms-2" style="color: #f5b342;"></i></p>
-                    <p><i class="fas fa-phone-alt me-2 copy-icon"></i> <strong>Telefones:</strong> <a href="tel:+555137410367" class="text-decoration-none">(51) 3741-0367</a> (Ligar) · <a href="tel:+555137414274" class="text-decoration-none">(51) 3741-4274</a></p>
-                    <p><i class="fab fa-whatsapp me-2 copy-icon" style="color: #25d366;"></i> <strong>WhatsApp:</strong> <a href="https://wa.me/555137410367" class="text-decoration-none" target="_blank">Clique e fale agora</a></p>
-                    <hr class="my-4">
-                    <h5><i class="fas fa-map-marked-alt me-2" style="color: #f5b342;"></i> Endereço para correspondência</h5>
-                    <p class="mb-1">Telefonarnet Telecomunicacoes LTDA<br>Rua Figueira 1327, Sala 10<br>Santa Rita 1 · Londrina PR · 86072-160</p>
-                    <div class="mt-3 d-flex gap-2">
-                        <span class="badge-tele"><i class="fa-regular fa-building"></i> Sala 10</span>
-                        <span class="badge-tele"><i class="fa-regular fa-compass"></i> Bairro Santa Rita 1</span>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="card-info overflow-hidden p-0 h-100" style="background: #0b1a26;">
-                    <div style="height: 100%; min-height: 320px; background: #102b3a; padding: 2rem; color: white;">
-                        <i class="fas fa-satellite fa-3x mb-3" style="color: #f5b342;"></i>
-                        <h4 class="fw-bold">Localização estratégica</h4>
-                        <p><i class="fas fa-location-dot me-2" style="color: #f5b342;"></i> Rua Figueira, 1327 - Sala 10, Santa Rita 1, Londrina - PR, 86072-160</p>
-                        <p>Nosso escritório está pronto para atender você pessoalmente ou por nossos canais digitais. A tecnologia encontra a simplicidade.</p>
-                        <a href="https://www.google.com/maps/search/?api=1&query=Rua+Figueira+1327+Londrina" target="_blank" class="btn btn-outline-warning rounded-pill mt-2"><i class="fas fa-map-marked-alt me-2"></i>Abrir no mapa</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Chamada final com frase e ícone inovador -->
-<section class="py-5 bg-gradient-tele text-white">
-    <div class="container text-center py-4">
-        <i class="fas fa-broadcast-tower fa-4x mb-3" style="color: #f5b342;"></i>
-        <h2 class="display-5 fw-bold">8 anos conectando histórias</h2>
-        <p class="lead col-lg-8 mx-auto">Não somos apenas mais um provedor: somos a Telefonarnet, sua conexão com o futuro. Venha fazer parte dessa rede.</p>
-        <div class="d-flex justify-content-center gap-3 mt-4">
-            <span class="badge-tele text-white"><i class="fas fa-check-circle"></i> CNPJ ativo</span>
-            <span class="badge-tele text-white"><i class="fas fa-check-circle"></i> 27.924.375/0001-02</span>
-            <span class="badge-tele text-white"><i class="fas fa-check-circle"></i> SCM autorizado</span>
-        </div>
-    </div>
-</section>
-
-<!-- Footer completo com dados e selos -->
-<footer class="footer-bg py-5 footer">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-5 mb-4 mb-md-0">
-                <h5 class="text-white fw-bold"><i class="fas fa-satellite-dish me-2" style="color: #f5b342;"></i>Telefonarnet Telecom</h5>
-                <p class="small">Serviços de comunicação multimídia (SCM) com fibra óptica de alta performance. Presente em Londrina/PR desde 2017.</p>
-                <p class="small"><i class="far fa-copyright me-1"></i> 2025 · Telefonarnet Telecomunicacoes LTDA - Todos os direitos reservados.</p>
-            </div>
-            <div class="col-md-3 mb-4 mb-md-0">
-                <h6 class="text-white"><i class="fas fa-cog me-1"></i> Regulatório</h6>
-                <ul class="list-unstyled small">
-                    <li>CNPJ 27.924.375/0001-02</li>
-                    <li>IE 90755699-95</li>
-                    <li>Razão Social: Telefonarnet Telecomunicacoes LTDA</li>
-                    <li>Data de abertura: 08/06/2017</li>
-                </ul>
-            </div>
-            <div class="col-md-4">
-                <h6 class="text-white"><i class="fas fa-envelope-open-text me-1"></i> Correspondência</h6>
-                <address class="small">
-                    Telefonarnet Telecomunicacoes LTDA<br>
-                    Rua Figueira 1327, Sala 10<br>
-                    Santa Rita 1 - Londrina/PR<br>
-                    CEP 86072-160
-                </address>
-                <p class="small"><i class="fas fa-phone me-1"></i> (51) 3741-0367 / 3741-4274<br>
-                <i class="fas fa-envelope me-1"></i> contato@telefonarnet.com.br</p>
-            </div>
-        </div>
-        <hr class="border-secondary opacity-25">
-        <div class="d-flex justify-content-between small">
-            <span><i class="far fa-clock me-1"></i> 8 anos, 8 meses e 26 dias de conectividade</span>
-            <span><i class="fa-solid fa-wifi"></i> Provedor inovador · feito com Bootstrap & <i class="fas fa-heart" style="color: #f5b342;"></i></span>
-        </div>
-    </div>
-</footer>
-
-<!-- Bootstrap JS (necessário para menu responsivo) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
-<!-- smooth scrolling opcional -->
-<script>
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if(target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    <script>
+        // Pequenas interações simulando navegação (alertas educativos)
+        document.getElementById('loginBtn').addEventListener('click', () => {
+            alert('Área de login - aqui seria redirecionado para autenticação.');
         });
-    });
-</script>
+
+        document.getElementById('pixBtn').addEventListener('click', () => {
+            alert('Simulação: Pagamento via PIX. Integração com gateway de pagamento.');
+        });
+
+        document.getElementById('cardSegundaVia').addEventListener('click', () => {
+            alert('2ª Via de Pagamento: sua fatura estará disponível em breve.');
+        });
+
+        document.getElementById('cardTrocaTitular').addEventListener('click', () => {
+            alert('Troca de titularidade: iniciar processo digital.');
+        });
+
+        document.getElementById('cardConsumo').addEventListener('click', () => {
+            alert('Histórico de consumo: gráfico e detalhes do período.');
+        });
+
+        document.getElementById('cardDebitoAuto').addEventListener('click', () => {
+            alert('Débito automático: cadastre sua conta bancária com segurança.');
+        });
+    </script>
 </body>
 </html>
